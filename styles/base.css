@@ -1,0 +1,255 @@
+@font-face {
+    font-family: 'Season Mix';
+    src: url('fonts/season-mix-regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Neue Haas Unica';
+    src: url('fonts/neue-haas-unica-regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Neue Haas Unica';
+    src: url('fonts/neue-haas-unica-medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ─── Design tokens ─── */
+:root {
+    --bg:         #111318;
+    --surface:    #1a1d25;
+    --elevated:   #22262f;
+    --border:     #2c313c;
+    --border-lt:  #363c49;
+
+    --text:       #f5f6f8;
+    --text-2:     #e0e3e8;
+    --text-3:     #b0b7c3;
+
+    --blue:       #6ba3f7;
+    --green:      #5ec984;
+    --orange:     #e8a054;
+    --purple:     #b07ee8;
+    --red:        #e86060;
+    --yellow:     #e8c94a;
+
+    --accent:     var(--blue);
+}
+
+/* ─── Base ─── */
+* {
+    font-family: 'Neue Haas Unica', 'Inter', sans-serif;
+}
+
+h1 {
+    font-family: 'Season Mix', 'Georgia', serif !important;
+    color: var(--text) !important;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    color: var(--text) !important;
+    font-weight: 500;
+}
+
+strong, b {
+    color: var(--text);
+}
+
+code {
+    color: var(--blue) !important;
+    background: rgba(107, 163, 247, 0.1) !important;
+    border-radius: 4px;
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+}
+
+/* ─── Slide ─── */
+.slidev-layout {
+    background: var(--bg);
+    color: var(--text-2);
+}
+
+/* ─── Reusable components ─── */
+
+/* Card — the universal container */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.card-sm {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+}
+
+/* Code card — for code snippets */
+.code-card {
+    background: #0d0f13;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+}
+
+/* Highlight box — for takeaways */
+.highlight-box {
+    background: rgba(107, 163, 247, 0.06);
+    border: 1px solid rgba(107, 163, 247, 0.2);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+}
+
+.highlight-box.green {
+    background: rgba(94, 201, 132, 0.06);
+    border-color: rgba(94, 201, 132, 0.2);
+}
+
+.highlight-box.red {
+    background: rgba(232, 96, 96, 0.06);
+    border-color: rgba(232, 96, 96, 0.2);
+}
+
+/* Problem card */
+.problem-card {
+    background: rgba(232, 96, 96, 0.05);
+    border: 1px solid rgba(232, 96, 96, 0.18);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+
+/* Flow elements */
+.flow-node {
+    border: 1.5px solid var(--border-lt);
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    white-space: nowrap;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.flow-arrow {
+    color: var(--text-3);
+    font-size: 1.3rem;
+    padding: 0 0.15rem;
+}
+
+/* Step card — numbered steps */
+.step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1.15rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.step-num {
+    background: rgba(107, 163, 247, 0.15);
+    color: var(--blue);
+    font-weight: 700;
+    border-radius: 50%;
+    width: 1.85rem;
+    height: 1.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.8rem;
+}
+
+/* Section number on divider slides */
+.section-num {
+    font-family: 'Season Mix', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-3);
+    margin-bottom: 0.75rem;
+    line-height: 1;
+}
+
+.section-sub {
+    font-size: 1.15rem;
+    color: var(--text-3);
+}
+
+/* Chip — small inline badge */
+.chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+    color: var(--text-2);
+}
+
+.chip code {
+    background: none !important;
+    padding: 0 !important;
+    font-size: 0.8rem !important;
+}
+
+/* Tool tag — for MCP tool names */
+.tool-tag {
+    display: inline-block;
+    background: var(--elevated);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.12rem 0.45rem;
+    font-size: 0.68rem;
+    color: var(--text-2);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* Tables */
+table {
+    width: 100%;
+}
+
+th {
+    color: var(--text) !important;
+    border-bottom: 1px solid var(--border) !important;
+    font-weight: 500;
+}
+
+td {
+    border-bottom: 1px solid rgba(44, 49, 60, 0.5) !important;
+    color: var(--text-2);
+}
+
+/* Lists */
+li {
+    color: var(--text-2);
+}
+
+li code {
+    font-size: 0.85em !important;
+}
+
+/* Shiki code blocks */
+.slidev-code-wrapper {
+    border-radius: 10px !important;
+    border: 1px solid var(--border) !important;
+}
+
+pre.shiki {
+    background: #0d0f13 !important;
+    border-radius: 10px !important;
+}
